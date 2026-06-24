@@ -1,0 +1,75 @@
+server:
+  port: 8082
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: ai-job-hunter
+
+  # 数据库配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/job_hunter?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 30000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+
+  # Redis配置
+  redis:
+    host: localhost
+    port: 6379
+    password:
+    database: 0
+    timeout: 10000
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1ms
+        max-idle: 8
+        min-idle: 0
+
+  # Jackson配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+# MyBatis-Plus配置
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.jobhunter.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# JWT配置
+jwt:
+  secret: AiJobHunter2024SecretKeyForJWTTokenGenerationMustBeLongEnough
+  expiration: 86400  # 24小时，单位秒
+
+# LLM API配置
+llm:
+  api-key: ${LLM_API_KEY:tp-c5o7srk95o9fup5z91xwp9qk6wfsyjkk5li0x8u89p7mfoio}
+  base-url: ${LLM_BASE_URL:https://token-plan-cn.xiaomimimo.com/v1}
+  model: ${LLM_MODEL:mimo-v2.5-pro}
+  max-tokens: 20000
+  temperature: 0.7
+  timeout: 60
+
+# 日志配置
+logging:
+  level:
+    com.jobhunter: debug
+    org.springframework.security: info

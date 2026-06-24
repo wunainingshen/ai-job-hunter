@@ -1,0 +1,250 @@
+/* 全局样式 */
+:root {
+  --primary-color: #409eff;
+  --success-color: #67c23a;
+  --warning-color: #e6a23c;
+  --danger-color: #f56c6c;
+  --info-color: #909399;
+  --bg-color: #f5f7fa;
+  --card-bg: #ffffff;
+  --text-primary: #303133;
+  --text-regular: #606266;
+  --text-secondary: #909399;
+  --border-color: #dcdfe6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* 卡片样式 */
+.page-card {
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* 统计卡片 */
+.stat-card {
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+  transition: all 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.1);
+}
+
+.stat-card .stat-value {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 8px;
+}
+
+.stat-card .stat-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* 标签样式 */
+.difficulty-tag {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.difficulty-easy {
+  background-color: #f0f9eb;
+  color: #67c23a;
+}
+
+.difficulty-medium {
+  background-color: #fdf6ec;
+  color: #e6a23c;
+}
+
+.difficulty-hard {
+  background-color: #fef0f0;
+  color: #f56c6c;
+}
+
+/* 分类标签 */
+.category-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  margin: 4px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.category-tag:hover {
+  opacity: 0.8;
+}
+
+.category-tag.active {
+  color: #fff;
+}
+
+/* 答案区域 */
+.answer-area {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 16px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+/* 加载状态 */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--text-secondary);
+}
+
+.empty-state .el-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+/* 布局 */
+.layout-container {
+  height: 100vh;
+  display: flex;
+}
+
+.layout-sidebar {
+  width: 220px;
+  background: #001529;
+  color: #fff;
+  overflow-y: auto;
+  transition: width 0.3s;
+}
+
+.layout-sidebar.collapsed {
+  width: 64px;
+}
+
+.layout-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.layout-header {
+  height: 60px;
+  background: #fff;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.layout-content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  background: var(--bg-color);
+}
+
+/* 侧边栏Logo */
+.sidebar-logo {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-logo h1 {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sidebar-logo .logo-icon {
+  font-size: 24px;
+  margin-right: 8px;
+  color: #409eff;
+}
+
+/* 菜单样式 */
+.sidebar-menu {
+  border-right: none;
+}
+
+.sidebar-menu .el-menu-item {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.sidebar-menu .el-menu-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.sidebar-menu .el-menu-item.is-active {
+  background: #409eff;
+  color: #fff;
+}
+
+.sidebar-menu .el-menu-item .el-icon {
+  margin-right: 8px;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .layout-sidebar {
+    position: fixed;
+    z-index: 1000;
+    height: 100vh;
+    transform: translateX(-100%);
+  }
+
+  .layout-sidebar.show {
+    transform: translateX(0);
+  }
+}
